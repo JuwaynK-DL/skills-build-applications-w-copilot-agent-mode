@@ -28,22 +28,23 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 ## Implementation decisions
 
-Record your plan here before editing code.
+Implementation decisions:
 
-- Presentation tier decision:
-- Logic tier decision:
-- Data tier decision:
-- Activity tracking approach:
-- Team management approach:
-- Leaderboard approach:
-- Workout suggestions approach:
+- Presentation tier decision: Keep the existing React pages and shared API client.
+- Logic tier decision: Keep request validation and business behavior in Express services.
+- Data tier decision: Keep Mongoose models and MongoDB.
+- Activity tracking approach: Require an existing user and team; award one point per workout minute.
+- Team management approach: Create and list teams with their submitted member IDs.
+- Leaderboard approach: Sum activity points by team, sort highest first, and assign 1-based ranks.
+- Workout suggestions approach: Prefer workouts matching the user's goal, then recent activity, and explain each recommendation.
 
 ## Test plan
 
-Record the commands you run and what each failure means.
+Run these checks and use failures to locate the affected tier:
 
-- Data-tier command: `npm run test:data --prefix octofit-tracker/backend`
-- API command: `npm run test:api --prefix octofit-tracker/backend`
-- Frontend command: `npm test --prefix octofit-tracker/frontend`
-- Backend build command: `npm run build --prefix octofit-tracker/backend`
-- Frontend build command: `npm run build --prefix octofit-tracker/frontend`
+- Backend tests: `npm test --prefix octofit-tracker/backend` (data models, seed behavior, API behavior, and the one-point-per-minute rule).
+- Frontend tests: `npm test --prefix octofit-tracker/frontend` (API rendering and loading, empty, and error states).
+- Backend build: `npm run build --prefix octofit-tracker/backend` (TypeScript errors in backend code).
+- Frontend build: `npm run build --prefix octofit-tracker/frontend` (frontend TypeScript errors or production bundle errors).
+
+Latest verification: all backend and frontend tests and both builds passed.
